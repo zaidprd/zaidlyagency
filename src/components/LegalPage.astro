@@ -1,0 +1,45 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  heading: string;
+  label?: string;
+  updated?: string;
+}
+
+const { title, description, heading, label = 'Informasi', updated } = Astro.props;
+---
+
+<Layout title={title} description={description}>
+  <section class="relative pt-40 pb-14 overflow-hidden">
+    <div class="absolute inset-0 bg-[#060608]"></div>
+    <div class="absolute bottom-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-[#3ECF8E]/30 to-transparent"></div>
+    <div class="max-w-4xl mx-auto px-6 relative z-10">
+      <span class="section-label">{label}</span>
+      <h1 class="font-heading font-black text-4xl md:text-6xl leading-[1] tracking-tighter text-white mt-4">{heading}</h1>
+      {updated && <p class="text-white/40 text-sm mt-4">Terakhir diperbarui: {updated}</p>}
+    </div>
+  </section>
+
+  <section class="py-16 bg-[#050507]">
+    <article class="legal max-w-4xl mx-auto px-6">
+      <slot />
+    </article>
+  </section>
+</Layout>
+
+<style is:global>
+  .legal { color: rgba(255,255,255,.72); font-size: 1.02rem; line-height: 1.85; }
+  .legal h2 { color: #fff; font-weight: 800; font-size: 1.5rem; line-height: 1.25; margin: 2.6rem 0 .9rem; letter-spacing: -.01em; }
+  .legal h3 { color: #fff; font-weight: 700; font-size: 1.15rem; margin: 1.8rem 0 .6rem; }
+  .legal p { margin: 0 0 1.1rem; }
+  .legal ul, .legal ol { margin: 0 0 1.2rem 1.3rem; }
+  .legal ul { list-style: disc; }
+  .legal ol { list-style: decimal; }
+  .legal li { margin: .35rem 0; }
+  .legal a { color: #3ECF8E; text-decoration: underline; text-underline-offset: 3px; }
+  .legal a:hover { color: #A3E635; }
+  .legal strong { color: #fff; }
+</style>
